@@ -3,8 +3,8 @@ import { VEERSHREE_PAYMENT_STATEMENT_ID } from '../layouts/layout-ids';
 
 export const DEFAULT_PAID_TO = 'Veershree Realty';
 
-export const DEFAULT_BRAND_LOGO = '/veershree-logo.png';
-export const DEFAULT_AUTHORIZED_SIGNATURE = '/authorized-signature.png';
+export const DEFAULT_BRAND_LOGO = 'veershree-logo.png';
+export const DEFAULT_AUTHORIZED_SIGNATURE = 'authorized-signature.png';
 
 /** Fixed company branding used on every bill. Not editable in the UI. */
 export const DEFAULT_COMPANY: CompanyDetails = {

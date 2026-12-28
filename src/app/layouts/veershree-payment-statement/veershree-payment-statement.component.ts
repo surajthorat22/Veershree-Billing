@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { DEFAULT_BRAND_LOGO } from '../../core/defaults/defaults';
 import { type BillData, type PaymentScheduleEntry } from '../../core/models/bill.model';
 import { paymentMethodLabel } from '../../core/models/payment-methods';
+import { publicAssetUrl } from '../../core/utils/asset-url';
 import { getTotalBalance, getTotalReceived } from '../../core/utils/calculations';
 import { formatInr } from '../../core/utils/currency';
 import { formatDisplayDate } from '../../core/utils/date-format';
@@ -15,7 +16,9 @@ export class VeershreePaymentStatement {
   readonly bill = input.required<BillData>();
 
   protected readonly company = computed(() => this.bill().company);
-  protected readonly logoSrc = computed(() => this.company().logo?.trim() || DEFAULT_BRAND_LOGO);
+  protected readonly logoSrc = computed(() =>
+    publicAssetUrl(this.company().logo?.trim() || DEFAULT_BRAND_LOGO),
+  );
   protected readonly totalReceived = computed(() => getTotalReceived(this.bill().receivedPayments));
   protected readonly totalBalance = computed(() =>
     getTotalBalance(this.bill().totalPlotAmount, this.bill().receivedPayments),
