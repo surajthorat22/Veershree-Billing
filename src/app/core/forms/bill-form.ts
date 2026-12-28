@@ -14,7 +14,6 @@ import {
   type ReceivedPaymentMethod,
   type SchedulePaymentMethod,
 } from '../models/bill.model';
-import { DEFAULT_PAID_TO } from '../defaults/defaults';
 import { createId } from '../utils/id';
 
 export interface PaymentFormControls {
@@ -71,7 +70,7 @@ export function createPaymentGroup(payment?: Partial<PaymentEntry>): PaymentForm
       nonNullable: true,
       validators: [Validators.required],
     }),
-    paidTo: new FormControl(payment?.paidTo ?? DEFAULT_PAID_TO, {
+    paidTo: new FormControl(payment?.paidTo ?? '', {
       nonNullable: true,
       validators: [Validators.required],
     }),
@@ -93,7 +92,7 @@ export function createScheduleGroup(entry?: Partial<PaymentScheduleEntry>): Sche
       method: new FormControl<SchedulePaymentMethod>(entry?.method ?? 'CHEQUE', {
         nonNullable: true,
       }),
-      paidTo: new FormControl(entry?.paidTo ?? DEFAULT_PAID_TO, { nonNullable: true }),
+      paidTo: new FormControl(entry?.paidTo ?? '', { nonNullable: true }),
       description: new FormControl(entry?.description ?? '', { nonNullable: true }),
     },
     { validators: [scheduleDueDateValidator] },

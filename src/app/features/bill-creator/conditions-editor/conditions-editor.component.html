@@ -15,7 +15,12 @@
     @for (condition of conditions().controls; track $index; let i = $index) {
       <div class="condition">
         <span class="condition__index">{{ i + 1 }}</span>
-        <textarea [formControlName]="i" rows="2" placeholder="Condition"></textarea>
+        <textarea
+          rows="2"
+          placeholder="Condition"
+          [value]="displayed(i)"
+          (input)="onInput(i, $any($event.target).value)"
+        ></textarea>
         <button type="button" class="btn btn--danger btn--small" (click)="remove(i)">Delete</button>
       </div>
     }

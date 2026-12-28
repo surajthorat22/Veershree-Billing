@@ -139,7 +139,7 @@
       <h2>Conditions</h2>
       <ol>
         @for (condition of bill().conditions; track $index) {
-          <li>{{ displayCondition(condition) }}</li>
+          <li>{{ displayCondition(condition, $index) }}</li>
         }
       </ol>
     </section>

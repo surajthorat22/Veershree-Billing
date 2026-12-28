@@ -4,6 +4,7 @@ import { type BillData, type PaymentScheduleEntry } from '../../core/models/bill
 import { paymentMethodLabel } from '../../core/models/payment-methods';
 import { publicAssetUrl } from '../../core/utils/asset-url';
 import { getTotalBalance, getTotalReceived } from '../../core/utils/calculations';
+import { displayedCondition } from '../../core/utils/conditions';
 import { formatInr } from '../../core/utils/currency';
 import { formatDisplayDate } from '../../core/utils/date-format';
 
@@ -67,14 +68,7 @@ export class VeershreePaymentStatement {
     return this.formatDate(entry.dueDate);
   }
 
-  /** Show the full customer name in place of generic "customer" text. */
-  protected displayCondition(text: string): string {
-    const name = this.bill().customerName?.trim();
-    if (!name) {
-      return text;
-    }
-    return text
-      .replace(/\bthe customer\b/gi, name)
-      .replace(/\bcustomer\b/gi, name);
+  protected displayCondition(text: string, index: number): string {
+    return displayedCondition(text, index, this.bill().customerName);
   }
 }

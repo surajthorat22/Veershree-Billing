@@ -11,7 +11,6 @@ import {
 import { Router } from '@angular/router';
 import { debounceTime } from 'rxjs';
 import { createEmptyBill } from '../../core/defaults/defaults';
-import { createSampleBill } from '../../core/defaults/sample-bill';
 import {
   type BillFormControls,
   type BillFormGroup,
@@ -93,17 +92,9 @@ export class BillCreator {
     void this.router.navigateByUrl('/preview');
   }
 
-  protected loadSample(): void {
-    const sample = createSampleBill(this.companySettings.company());
-    this.replaceForm(sample);
-    this.submitted.set(false);
-  }
-
   protected clearDraft(): void {
     this.billStore.reset();
-    this.replaceForm(
-      createEmptyBill(this.companySettings.company(), this.billStore.lastUsedConditions()),
-    );
+    this.replaceForm(createEmptyBill(this.companySettings.company()));
     this.submitted.set(false);
   }
 
@@ -143,11 +134,7 @@ export class BillCreator {
       balancePayments: new FormArray(
         bill.balancePayments.map((entry) => createScheduleGroup(entry)),
       ),
-      conditions: new FormArray(
-        (bill.conditions.length ? bill.conditions : this.billStore.lastUsedConditions()).map(
-          (text) => createConditionControl(text),
-        ),
-      ),
+      conditions: new FormArray(bill.conditions.map((text) => createConditionControl(text))),
     });
   }
 
