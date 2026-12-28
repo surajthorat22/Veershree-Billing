@@ -117,6 +117,7 @@ h2 {
 .meta__item span {
   font-size: 7.2pt;
   color: #111;
+  font-weight: 650;
 }
 
 .meta__item strong {
@@ -218,7 +219,6 @@ td {
   grid-template-columns: 1fr 1fr;
   gap: 14mm;
   padding-top: 5mm;
-  page-break-inside: avoid;
 }
 
 .signoff h2 {
@@ -242,6 +242,10 @@ td {
 }
 
 @media print {
+  .statement {
+    min-height: 0;
+  }
+
   .statement,
   th,
   .total--received,

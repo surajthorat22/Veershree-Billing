@@ -31,7 +31,6 @@ export function createEmptyBill(
 ): BillData {
   return {
     layoutId: VEERSHREE_PAYMENT_STATEMENT_ID,
-    estimateDate: '',
     bookingDate: '',
     plotName: '',
     gatNumber: '',

@@ -50,7 +50,6 @@ export interface CompanyDetails {
 
 export interface BillData {
   layoutId: string;
-  estimateDate: string;
   bookingDate: string;
   plotName: string;
   gatNumber?: string;

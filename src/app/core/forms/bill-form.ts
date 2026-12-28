@@ -40,7 +40,6 @@ export interface ScheduleFormControls {
 
 export interface BillFormControls {
   layoutId: FormControl<string>;
-  estimateDate: FormControl<string>;
   bookingDate: FormControl<string>;
   plotName: FormControl<string>;
   gatNumber: FormControl<string>;

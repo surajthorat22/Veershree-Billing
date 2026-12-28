@@ -79,6 +79,11 @@
 }
 
 @media print {
+  :host,
+  .app-shell {
+    min-height: 0;
+  }
+
   .app-header,
   .no-print {
     display: none !important;

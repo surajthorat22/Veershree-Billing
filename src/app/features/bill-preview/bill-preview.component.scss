@@ -37,12 +37,15 @@
 
 .a4-page {
   width: 210mm;
+  height: 297mm;
   min-height: 297mm;
+  max-height: 297mm;
   margin: 0 auto;
   background: #fff;
   box-shadow: var(--shadow);
-  padding: 14mm 16mm;
+  padding: 12mm 14mm;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .banner {
@@ -61,9 +64,12 @@
 
   .a4-page {
     width: auto;
-    min-height: auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
     margin: 0;
     padding: 0;
+    overflow: visible;
     box-shadow: none;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;

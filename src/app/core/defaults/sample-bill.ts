@@ -7,7 +7,6 @@ import { createId } from '../utils/id';
 export function createSampleBill(company: CompanyDetails): BillData {
   return {
     layoutId: VEERSHREE_PAYMENT_STATEMENT_ID,
-    estimateDate: '2026-08-20',
     bookingDate: '2026-08-04',
     plotName: 'VEERSHREE VISTA RESIDENCY',
     gatNumber: '18/6',

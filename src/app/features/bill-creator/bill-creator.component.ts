@@ -113,10 +113,6 @@ export class BillCreator {
         nonNullable: true,
         validators: [Validators.required],
       }),
-      estimateDate: new FormControl(bill.estimateDate, {
-        nonNullable: true,
-        validators: [Validators.required],
-      }),
       bookingDate: new FormControl(bill.bookingDate, {
         nonNullable: true,
         validators: [Validators.required],
@@ -158,7 +154,6 @@ export class BillCreator {
   private replaceForm(bill: BillData): void {
     this.form.patchValue({
       layoutId: bill.layoutId,
-      estimateDate: bill.estimateDate,
       bookingDate: bill.bookingDate,
       plotName: bill.plotName,
       gatNumber: bill.gatNumber ?? '',
@@ -194,7 +189,6 @@ export class BillCreator {
   private toBillData(value: ReturnType<BillFormGroup['getRawValue']>): BillData {
     return {
       layoutId: value.layoutId,
-      estimateDate: value.estimateDate,
       bookingDate: value.bookingDate,
       plotName: value.plotName.trim(),
       gatNumber: value.gatNumber.trim(),

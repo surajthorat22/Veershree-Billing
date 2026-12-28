@@ -203,8 +203,13 @@ textarea:focus {
 }
 
 @media print {
+  html,
   body {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0;
     background: white;
+    overflow: visible;
   }
 
   .no-print {
